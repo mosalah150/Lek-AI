@@ -42,12 +42,12 @@ function Test-OpenWebUI {
 }
 
 # โมเดลแชทหลักและ context ที่ใช้ (แก้ได้ใน config.json: ChatModel, ChatContextLength)
-# 32768 คือค่าสูงสุดที่ qwen3.8-27b Q4 ใส่ใน VRAM 24GB ได้ ถ้ารับทีละ 1 แชท
+# 65536 วัดจริงแล้วใช้ VRAM ราว 21.4GB จาก 24GB (ประเมินของ LM Studio สูงเกินจริง) รับทีละ 1 แชท
 function Get-ChatModelConfig {
     $cfg = if (Test-Path $ConfigPath) { Get-Content $ConfigPath -Raw | ConvertFrom-Json } else { $null }
     [pscustomobject]@{
         Model         = if ($cfg.ChatModel) { $cfg.ChatModel } else { 'qwen/qwen3.8-27b' }
-        ContextLength = if ($cfg.ChatContextLength) { [int]$cfg.ChatContextLength } else { 32768 }
+        ContextLength = if ($cfg.ChatContextLength) { [int]$cfg.ChatContextLength } else { 65536 }
     }
 }
 
