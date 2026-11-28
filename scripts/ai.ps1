@@ -64,6 +64,24 @@ switch ($Command) {
         & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --no-speculative-draft-mtp -y
         & $lms ps
     }
+    'ensure-model' {
+        # ตัวเช็กอัตโนมัติ: ถ้าโมเดลแชทหายหรือโดนโหลดใหม่ด้วยค่าเริ่มต้นของ LM Studio (context เล็ก, หลายงานพร้อมกัน) ให้โหลดกลับ
+        $lms = Get-LmsPath
+        if (-not $lms) { break }
+        $busy = Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'ai\.ps1.*(load-model|ensure-model)|lms(\.exe)?"? load' }
+        if ($busy) { break }   # กำลังโหลดอยู่ ไม่ซ้ำ
+        $m = Get-ChatModelConfig
+        $line = (& $lms ps 2>&1 | Out-String) -split "`n" | Where-Object { $_ -match [regex]::Escape($m.Model) } | Select-Object -First 1
+        $ok = $false
+        if ($line -match 'GB\s+(\d+)\s+(\d+)\s') {
+            $ok = ([int]$Matches[1] -eq $m.ContextLength) -and ([int]$Matches[2] -eq 1)
+        }
+        if ($ok) { break }
+        Write-AiLog 'model-check.log' "พบโมเดลไม่ตรงค่า ($($line.Trim())) -> โหลดใหม่ context $($m.ContextLength)"
+        & $lms unload --all 2>&1 | Out-Null
+        & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --no-speculative-draft-mtp -y 2>&1 | Out-Null
+        Write-AiLog 'model-check.log' 'โหลดใหม่เสร็จ'
+    }
     'backup' {
         & "$PSScriptRoot\backup-to-nas.ps1"
     }
@@ -85,6 +103,7 @@ switch ($Command) {
   ai models      ดูโมเดลที่ดาวน์โหลดไว้ใน LM Studio
   ai free-gpu    คืน VRAM ทันที (ก่อนใช้ ComfyUI)
   ai load-model  โหลดโมเดลแชทด้วย context เต็ม (หลังใช้ ComfyUI เสร็จ)
+  ai ensure-model  เช็กว่าโมเดลแชทโหลดด้วยค่าที่ตั้งไว้ ถ้าไม่ตรงให้โหลดใหม่ (ตัวตั้งเวลาเรียกให้ทุก 10 นาที)
   ai backup      สำรองข้อมูลไป NAS ทันที                    (ต้องใช้ Terminal แบบ Administrator)
   ai update      backup แล้วอัปเดต Open WebUI                (ต้องใช้ Terminal แบบ Administrator)
 '@
