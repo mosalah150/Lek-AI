@@ -41,6 +41,25 @@ function Test-OpenWebUI {
     } catch { return $false }
 }
 
+# เปิด Open WebUI แล้วรอจนตอบ /health จริง ถ้าค้างตอนเปิด (เคยเกิดหลัง backup 16 ธ.ค. 2026) ให้ปิดแล้วเปิดใหม่
+# ปกติใช้ราว 30 วินาที  คืนค่า $true ถ้าขึ้นมาได้
+function Start-OpenWebUIChecked([int]$TimeoutSec = 300, [int]$Attempts = 3, [string]$LogFile = 'open-webui-watch.log') {
+    for ($a = 1; $a -le $Attempts; $a++) {
+        if ($a -gt 1) {
+            Write-AiLog $LogFile "WARN: Open WebUI ไม่ตอบภายใน $TimeoutSec วินาที เริ่มใหม่ (ครั้งที่ $a/$Attempts)"
+            Stop-OpenWebUI
+        }
+        Start-OpenWebUI
+        $deadline = (Get-Date).AddSeconds($TimeoutSec)
+        while ((Get-Date) -lt $deadline) {
+            Start-Sleep -Seconds 10
+            if (Test-OpenWebUI) { return $true }
+        }
+    }
+    Write-AiLog $LogFile "ERROR: Open WebUI ไม่ขึ้นหลังเริ่มใหม่ $Attempts ครั้ง"
+    return $false
+}
+
 # โมเดลแชทหลักและ context ที่ใช้ (แก้ได้ใน config.json: ChatModel, ChatContextLength)
 # 65536 วัดจริงแล้วใช้ VRAM ราว 21.4GB จาก 24GB (ประเมินของ LM Studio สูงเกินจริง) รับทีละ 1 แชท
 function Get-ChatModelConfig {
