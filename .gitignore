@@ -9,3 +9,8 @@ internal/
 
 # generated images
 samples/
+
+# sticker generator outputs, input photos and Python cache
+stickers/out/
+stickers/input/
+__pycache__/

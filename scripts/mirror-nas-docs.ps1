@@ -8,7 +8,8 @@ $LogFile = 'backup.log'
 
 if (-not (Test-Path $Src)) { Write-AiLog $LogFile "ERROR: เข้าถึง $Src ไม่ได้"; exit 1 }
 
-robocopy $Src $Dst /MIR /R:2 /W:5 /NP /NFL /NDL | Out-Null
+# ข้ามถังขยะและไฟล์ระบบของ Synology (#recycle, @eaDir): Windows ไม่มีสิทธิ์อ่าน ทำให้ robocopy จบด้วยรหัส 8
+robocopy $Src $Dst /MIR /XD '#recycle' '@eaDir' /R:2 /W:5 /NP /NFL /NDL | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-AiLog $LogFile "ERROR: mirror เอกสารไม่สำเร็จ (robocopy $LASTEXITCODE)"; exit 1 }
 Write-AiLog $LogFile 'OK: nas-docs mirrored'
 exit 0

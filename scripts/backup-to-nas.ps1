@@ -25,10 +25,11 @@ try {
 }
 catch {
     Write-AiLog $LogFile "ERROR: $($_.Exception.Message)"
-    Start-OpenWebUI
+    $null = Start-OpenWebUIChecked -LogFile $LogFile
     exit 1
 }
-Start-OpenWebUI
+# เปิดกลับแล้วรอจนตอบจริง ถ้าค้างจะเริ่มใหม่ให้เอง
+$null = Start-OpenWebUIChecked -LogFile $LogFile
 
 robocopy $Dir (Join-Path $Nas $Stamp) /E /MOVE /R:3 /W:10 /NP /NFL /NDL | Out-Null
 if ($LASTEXITCODE -ge 8) { Write-AiLog $LogFile "ERROR: คัดลอกไป NAS ไม่สำเร็จ (robocopy $LASTEXITCODE)"; exit 1 }

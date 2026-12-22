@@ -1,0 +1,95 @@
+{
+ "mascot_prompt": "A cute chibi mascot character for a gaming top-up brand: a round glossy sphere-shaped creature in purple and magenta, big shiny friendly eyes, small happy smile, tiny arms and legs, wearing neon cyan headphones, a small white game-controller emblem on its belly. Full body, centered, front view, standing, friendly pose.",
+ "edit_prompt": "Keep this exact same character: the same glossy red robot with a round red helmet head, a light-blue face screen with glowing white eyes and smile, a red ball antenna on top, red headphones on both sides, and the white word GameSphere on its chest. Change only the pose and the expression on its face screen: {pose}. Show the full body of the robot including short red legs.",
+ "style_suffix": "Glossy 3D render exactly like the input image: smooth shiny red plastic like a high-quality vinyl toy, soft studio lighting with bright specular highlights, cute rounded shapes. The whole background is one solid flat pure green color (#00FF00) with nothing else, no shadow on the background, no text other than GameSphere on the chest, no watermark.",
+ "stickers": [
+  {
+   "text": "หวัดดีสายเปย์",
+   "pose": "waving one hand happily with a big smile"
+  },
+  {
+   "text": "ขอบใจที่เปย์นะ",
+   "pose": "bowing politely with both palms pressed together in a Thai wai gesture, eyes closed, smiling"
+  },
+  {
+   "text": "รอแป๊บ กำลังโหลด...",
+   "pose": "holding up a small hourglass, patient calm smile"
+  },
+  {
+   "text": "เติมแล้ว ไปแบกต่อ!",
+   "pose": "giving a confident thumbs up next to a sparkling blue diamond gem, winking"
+  },
+  {
+   "text": "จัดไปอย่าให้เสีย",
+   "pose": "making an OK hand sign, cheerful wink"
+  },
+  {
+   "text": "โอนแล้วแคปมาดิ",
+   "pose": "holding a smartphone that shows a big check mark, pointing at it"
+  },
+  {
+   "text": "รวยแล้ว เพชรเต็มตัว",
+   "pose": "hugging a big shiny blue diamond gem with sparkles, overjoyed"
+  },
+  {
+   "text": "แบกทีมให้หน่อย!",
+   "pose": "pumping a fist in the air, determined fired-up expression"
+  },
+  {
+   "text": "ง่ายไป GG!",
+   "pose": "jumping in the air celebrating, holding a golden trophy"
+  },
+  {
+   "text": "โดนแกงอีกแล้ว",
+   "pose": "crying comically with big tear streams, sad but cute"
+  },
+  {
+   "text": "โทดที เน็ตหลุด",
+   "pose": "apologetic, hands together, sweat drop on the head, sheepish smile"
+  },
+  {
+   "text": "เล่นงี้จริงดิ?",
+   "pose": "confused, tilting head, question marks floating around"
+  },
+  {
+   "text": "555 อ่อนอ่ะ",
+   "pose": "laughing hard, holding belly, tears of joy"
+  },
+  {
+   "text": "ตี้ด่วน ขาดหนึ่ง!",
+   "pose": "holding a game controller excitedly, sparkling eyes"
+  },
+  {
+   "text": "ไปนอนละ ฝากแบกด้วย",
+   "pose": "sleeping peacefully hugging a pillow, small Zzz bubbles"
+  },
+  {
+   "text": "ทักมาดิ รออยู่",
+   "pose": "pointing at a big empty speech bubble, friendly smile"
+  }
+ ],
+ "text": {
+  "font": "C:\\ai\\stickers\\fonts\\Kanit-Bold.ttf",
+  "size": 56,
+  "color": "#111111",
+  "stroke": 0,
+  "stroke_color": "#FFFFFF",
+  "same_size": true
+ },
+ "outline_px": 0,
+ "gap_minutes": [
+  38,
+  50
+ ],
+ "model": {
+  "t2i_unet": "qwen_image_2512_fp8_e4m3fn.safetensors",
+  "t2i_lora": "Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors",
+  "edit_unet": "qwen_image_edit_2511_fp8mixed.safetensors",
+  "edit_lora": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+  "text_encoder": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "steps": 8,
+  "shift": 3.1,
+  "size": 1024
+ }
+}

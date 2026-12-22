@@ -1,0 +1,96 @@
+{
+ "mascot_prompt": "A cute chibi mascot character for a gaming top-up brand: a round glossy sphere-shaped creature in purple and magenta, big shiny friendly eyes, small happy smile, tiny arms and legs, wearing neon cyan headphones, a small white game-controller emblem on its belly. Full body, centered, front view, standing, friendly pose.",
+ "edit_prompt": "Keep this exact same character: a chibi pixel-art elderly man with messy spiky white hair, thick black rectangular glasses, a white zip-up jacket with lime-green trim, a lime-green t-shirt, black shorts with a white side stripe, and white and green sneakers. Change only the pose and the facial expression: {pose}. Show the full body.",
+ "style_suffix": "Keep the same crisp retro pixel-art style with clean dark outlines, exactly like the input image. The whole background is one solid flat pure magenta color (#FF00FF) with nothing else, no shadow, no text, no watermark.",
+ "stickers": [
+  {
+   "text": "U ทำเหี้ยไรวะ!!",
+   "pose": "angry, both fists clenched, shouting with mouth wide open, red anger marks next to the head"
+  },
+  {
+   "text": "Good morning ไอ้สัส",
+   "pose": "waving one hand happily with a warm smile"
+  },
+  {
+   "text": "Very good...ทำใหม่!",
+   "pose": "giving a big thumbs up, proud grin"
+  },
+  {
+   "text": "OK U ส่งพรุ่งนี้",
+   "pose": "making an OK hand sign, cheerful wink"
+  },
+  {
+   "text": "No ลา! Understand?",
+   "pose": "scolding, wagging one index finger, stern frown"
+  },
+  {
+   "text": "Salary up? 555",
+   "pose": "laughing hard, holding belly, tears of joy"
+  },
+  {
+   "text": "ยอดตก! Why U กาก",
+   "pose": "crying comically with big tear streams"
+  },
+  {
+   "text": "That's problem!",
+   "pose": "confused, scratching head, question marks floating around"
+  },
+  {
+   "text": "Meeting ต่อ! ห้ามหลับ",
+   "pose": "yawning sleepily, eyes half closed, small Zzz bubbles"
+  },
+  {
+   "text": "Why U not ตอบไลน์!",
+   "pose": "squinting at a smartphone held far away at arm's length, glasses pushed up"
+  },
+  {
+   "text": "Thank U...ไปทำต่อ",
+   "pose": "bowing politely with both palms pressed together in a Thai wai gesture, smiling"
+  },
+  {
+   "text": "ASAP โว้ยยย!!",
+   "pose": "running fast, arms pumping, determined face"
+  },
+  {
+   "text": "Finish ยัง ไอ้ควาย",
+   "pose": "calmly sipping a cup of hot tea, relaxed peaceful smile"
+  },
+  {
+   "text": "I love U...OT ฟรี",
+   "pose": "making a heart shape with both hands, blushing, with a few small bright red hearts floating around"
+  },
+  {
+   "text": "What!? ยังไม่เสร็จ!?",
+   "pose": "shocked, leaning back with both feet on the ground, eyes wide, glasses slipping, no shadow under the feet"
+  },
+  {
+   "text": "No bonus นะ Sorry",
+   "pose": "apologetic, hands together, sweat drop on the head, sheepish smile"
+  }
+ ],
+ "text": {
+  "font": "C:\\ai\\stickers\\fonts\\Kanit-Bold.ttf",
+  "size": 56,
+  "color": "#111111",
+  "stroke": 0,
+  "stroke_color": "#FFFFFF",
+  "same_size": true
+ },
+ "outline_px": 0,
+ "gap_minutes": [
+  38,
+  50
+ ],
+ "model": {
+  "t2i_unet": "qwen_image_2512_fp8_e4m3fn.safetensors",
+  "t2i_lora": "Qwen-Image-2512-Lightning-8steps-V1.0-bf16.safetensors",
+  "edit_unet": "qwen_image_edit_2511_fp8mixed.safetensors",
+  "edit_lora": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+  "text_encoder": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+  "vae": "qwen_image_vae.safetensors",
+  "steps": 8,
+  "shift": 3.1,
+  "size": 1024
+ },
+ "key": "magenta"
+}
