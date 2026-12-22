@@ -69,6 +69,9 @@ switch ($Command) {
         # ตัวเช็กอัตโนมัติ: ถ้าโมเดลแชทหายหรือโดนโหลดใหม่ด้วยค่าเริ่มต้นของ LM Studio (context เล็ก, หลายงานพร้อมกัน) ให้โหลดกลับ
         $lms = Get-LmsPath
         if (-not $lms) { break }
+        # ระหว่างสร้างรูป (ai stickers) การ์ดจอถูกใช้อยู่: ไม่โหลดโมเดลแชท (lock เก่าเกิน 3 ชม. ถือว่าค้าง)
+        $lock = Join-Path $AiRoot 'gpu-busy.lock'
+        if ((Test-Path $lock) -and (Get-Item $lock).LastWriteTime -gt (Get-Date).AddHours(-3)) { break }
         $busy = Get-CimInstance Win32_Process | Where-Object { $_.ProcessId -ne $PID -and $_.CommandLine -match 'ai\.ps1.*(load-model|ensure-model)|lms(\.exe)?"? load' }
         if ($busy) { break }   # กำลังโหลดอยู่ ไม่ซ้ำ
         $m = Get-ChatModelConfig
@@ -82,6 +85,11 @@ switch ($Command) {
         & $lms unload --all 2>&1 | Out-Null
         & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --speculative-draft-mtp --speculative-draft-max-tokens 1 -y 2>&1 | Out-Null
         Write-AiLog 'model-check.log' 'โหลดใหม่เสร็จ'
+    }
+    'stickers' {
+        # สร้างสติ๊กเกอร์ LINE ด้วย ComfyUI: ai stickers mascot | ai stickers set <รูปมาสคอต> | ai stickers text <โฟลเดอร์ชุด>
+        $py = Join-Path $AiRoot 'stickers\venv\Scripts\python.exe'
+        & $py (Join-Path $AiRoot 'stickers\make_stickers.py') $Arg @args
     }
     'backup' {
         & "$PSScriptRoot\backup-to-nas.ps1"
@@ -105,6 +113,8 @@ switch ($Command) {
   ai free-gpu    คืน VRAM ทันที (ก่อนใช้ ComfyUI)
   ai load-model  โหลดโมเดลแชทด้วย context เต็ม (หลังใช้ ComfyUI เสร็จ)
   ai ensure-model  เช็กว่าโมเดลแชทโหลดด้วยค่าที่ตั้งไว้ ถ้าไม่ตรงให้โหลดใหม่ (ตัวตั้งเวลาเรียกให้ทุก 10 นาที)
+  ai stickers mascot          สร้างมาสคอตให้เลือก 4 แบบ (หยุดโมเดลแชทระหว่างวาด แล้วโหลดกลับเอง)
+  ai stickers set <รูป>       สร้างสติ๊กเกอร์ LINE ทั้งชุดจากมาสคอตที่เลือก (แก้ข้อความ/ท่าใน C:\ai\stickers\stickers.json)
   ai backup      สำรองข้อมูลไป NAS ทันที                    (ต้องใช้ Terminal แบบ Administrator)
   ai update      backup แล้วอัปเดต Open WebUI                (ต้องใช้ Terminal แบบ Administrator)
 '@
