@@ -57,11 +57,12 @@ switch ($Command) {
     }
     'load-model' {
         # โหลดโมเดลแชทด้วยค่าที่เหมาะกับเครื่องนี้ (context ยาว, ทีละ 1 แชท) และไม่ปลดเองเมื่อว่าง
+        # MTP เดาล่วงหน้าทีละ 1 โทเค็น: วัดบน RTX 6000 ได้ 35.8 tok/s เทียบกับ 27.6 แบบปิด (ทดสอบ 2026-12-21, เดา 2 = 33.6, เดา 4 = 27.0)
         $lms = Get-LmsPath
         if (-not $lms) { Write-Host 'ไม่พบคำสั่ง lms' -ForegroundColor Red; break }
         $m = Get-ChatModelConfig
         & $lms unload --all 2>&1 | Out-Null
-        & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --no-speculative-draft-mtp -y
+        & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --speculative-draft-mtp --speculative-draft-max-tokens 1 -y
         & $lms ps
     }
     'ensure-model' {
@@ -79,7 +80,7 @@ switch ($Command) {
         if ($ok) { break }
         Write-AiLog 'model-check.log' "พบโมเดลไม่ตรงค่า ($($line.Trim())) -> โหลดใหม่ context $($m.ContextLength)"
         & $lms unload --all 2>&1 | Out-Null
-        & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --no-speculative-draft-mtp -y 2>&1 | Out-Null
+        & $lms load $m.Model -c $m.ContextLength --parallel 1 --gpu max --speculative-draft-mtp --speculative-draft-max-tokens 1 -y 2>&1 | Out-Null
         Write-AiLog 'model-check.log' 'โหลดใหม่เสร็จ'
     }
     'backup' {
